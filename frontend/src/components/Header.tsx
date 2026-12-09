@@ -18,7 +18,7 @@ export const Header: React.FC<HeaderProps> = ({ backendConnected }) => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="font-bold text-lg text-white tracking-tight">VocalAlign AI</h1>
+                <h1 className="font-bold text-lg text-white tracking-tight">Vocalign AI</h1>
                 <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   Deep Learning
                 </span>
@@ -63,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({ backendConnected }) => {
                 <Sparkles className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Arsitektur Pipeline Deep Learning VocalAlign</h3>
+                <h3 className="text-lg font-bold text-white">Arsitektur Pipeline Deep Learning Vocalign</h3>
                 <p className="text-xs text-slate-400">Sinkronisasi Audio Multi-Modal & Visual Tracking</p>
               </div>
             </div>

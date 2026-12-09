@@ -34,8 +34,8 @@ import streamlit.components.v1 as components
 
 # --- 2. Tampilan awal dan input pengguna ---
 # Nada target diteruskan ke CREPE sebagai pembanding pitch rekaman.
-st.set_page_config(page_title="VocalAlign — Uji Video", page_icon="🎵", layout="wide")
-st.title("VocalAlign")
+st.set_page_config(page_title="Vocalign — Uji Video", page_icon="🎵", layout="wide")
+st.title("Vocalign")
 st.write("Uji analisis video dengan CREPE dan YOLO pada CPU cloud.")
 st.caption("Gunakan video yang sama dengan pengujian Colab, sekitar 5–10 detik.")
 

@@ -1,4 +1,4 @@
-# VocalAlign AI — Deep Learning Vocal & Lip Pose Synchronization
+# Vocalign AI — Deep Learning Vocal & Lip Pose Synchronization
 
 Platform analisis vokal multi-modal berbasis Deep Learning yang memadukan estimasi pitch audio menggunakan **CREPE (Convolutional Representation for Pitch Estimation)** dengan tracking orientasi bukaan mulut menggunakan **YOLOv8 Face Detection** dan bobot kustom **YOLOv8 Lip Pose (`lip-pose.pt`)**.
 

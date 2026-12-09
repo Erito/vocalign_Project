@@ -1,6 +1,6 @@
 @echo off
 echo ========================================================
-echo   Starting VocalAlign AI (Backend + React Frontend)
+echo   Starting Vocalign AI (Backend + React Frontend)
 echo ========================================================
 
 if not exist ".venv\Scripts\python.exe" (
@@ -15,8 +15,8 @@ if not exist "frontend\node_modules" (
     cd frontend && call npm install && cd ..
 )
 
-start "VocalAlign Backend (FastAPI)" cmd /k ".venv\Scripts\python.exe server.py"
-start "VocalAlign Frontend (React + Vite)" cmd /k "cd frontend && npm run dev"
+start "Vocalign Backend (FastAPI)" cmd /k ".venv\Scripts\python.exe server.py"
+start "Vocalign Frontend (React + Vite)" cmd /k "cd frontend && npm run dev"
 
 echo.
 echo Both servers are starting up!

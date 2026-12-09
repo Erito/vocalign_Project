@@ -45,7 +45,7 @@ from PIL import Image
 
 import pipeline as p
 
-app = FastAPI(title="VocalAlign API", version="1.0.0")
+app = FastAPI(title="Vocalign API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
