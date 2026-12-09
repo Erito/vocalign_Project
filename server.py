@@ -45,7 +45,14 @@ from PIL import Image
 
 import pipeline as p
 
-app = FastAPI(title="Vocalign API", version="1.0.0")
+app = FastAPI(
+    title="Vocalign API",
+    version="1.0.0",
+    description=(
+        "© 2026 Vocalign. Hak Cipta: Titus Ericson Bianto - Bryan Valleryan Alvonso - "
+        "Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi."
+    ),
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -197,23 +204,34 @@ async def analyze_video_endpoint(
                         cv2.circle(image, xy, 4, color, -1)
                         cv2.circle(image, xy, 5, (255, 255, 255), 1)
 
-                # Crop sekitar bibir/wajah agar preview fokus
+                # Crop sekitar bibir/wajah agar preview fokus & keempat titik bibir tidak terpotong
                 img_h, img_w = image.shape[:2]
                 face_row = faces_df[faces_df["frame"] == int(row["frame"])]
                 if not face_row.empty and bool(face_row.iloc[0]["detected"]):
                     fx1, fy1, fx2, fy2 = int(face_row.iloc[0]["x1"]), int(face_row.iloc[0]["y1"]), int(face_row.iloc[0]["x2"]), int(face_row.iloc[0]["y2"])
-                    # Beri margin
-                    pad = 20
-                    fx1 = max(0, fx1 - pad)
-                    fy1 = max(0, fy1 - pad)
-                    fx2 = min(img_w, fx2 + pad)
-                    fy2 = min(img_h, fy2 + pad)
+                    # Beri margin ekstra di bagian bawah agar titik bibir bawah & dagu selalu terlihat jelas
+                    pad_side = 24
+                    pad_bottom = 45
+                    fx1 = max(0, fx1 - pad_side)
+                    fy1 = max(0, fy1 - pad_side)
+                    fx2 = min(img_w, fx2 + pad_side)
+                    fy2 = min(img_h, fy2 + pad_bottom)
+
+                    # Pastikan seluruh titik bibir masuk dalam batas crop dengan margin aman
+                    kp_xs = [float(row[f"{pt}_x"]) for pt in p.LIP_ORDER if f"{pt}_x" in row and np.isfinite(row[f"{pt}_x"])]
+                    kp_ys = [float(row[f"{pt}_y"]) for pt in p.LIP_ORDER if f"{pt}_y" in row and np.isfinite(row[f"{pt}_y"])]
+                    if kp_xs and kp_ys:
+                        fx1 = min(fx1, max(0, int(min(kp_xs)) - 28))
+                        fy1 = min(fy1, max(0, int(min(kp_ys)) - 28))
+                        fx2 = max(fx2, min(img_w, int(max(kp_xs)) + 28))
+                        fy2 = max(fy2, min(img_h, int(max(kp_ys)) + 28))
+
                     crop_preview = image[fy1:fy2, fx1:fx2]
                 else:
                     crop_preview = image
 
                 image_buffer = io.BytesIO()
-                Image.fromarray(crop_preview).save(image_buffer, format="JPEG", quality=90)
+                Image.fromarray(crop_preview).save(image_buffer, format="JPEG", quality=95)
                 image_base64 = "data:image/jpeg;base64," + base64.b64encode(image_buffer.getvalue()).decode("ascii")
 
                 previews.append({

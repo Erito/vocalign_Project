@@ -31,53 +31,59 @@ export const MetricsTable: React.FC<MetricsTableProps> = ({ summary, downloadId 
   }
 
   return (
-    <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-xl space-y-6">
+    <div className="bg-white/95 border border-[#D8E2DE] rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-sm shadow-[#245D61]/5 space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-xl font-bold text-white flex items-center space-x-2">
-            <Table className="w-5 h-5 text-indigo-400" />
+          <h3 className="text-xl font-bold text-[#1A3537] flex items-center space-x-2">
+            <Table className="w-5 h-5 text-[#245D61]" />
             <span>Tabel Ringkasan Pengukuran Teknis</span>
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Data statistik komputasi model audio (CREPE) dan visual (YOLO Face & Pose)
+          <p className="text-xs text-[#526B6D] mt-0.5">
+            Data statistik komputasi model audio (CREPE) dan visual (YOLO Face &amp; Pose)
           </p>
         </div>
 
         <button
           onClick={handleDownload}
-          className="px-4 py-2.5 bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-semibold transition shadow-lg shadow-emerald-600/20 flex items-center space-x-2 cursor-pointer hover:scale-[1.02]"
+          className="px-4 py-2.5 bg-linear-to-r from-[#1F5356] to-[#327578] hover:from-[#174144] hover:to-[#245D61] text-white rounded-xl text-xs font-semibold transition shadow-md shadow-[#245D61]/20 flex items-center space-x-2 cursor-pointer hover:scale-[1.02]"
         >
           <Download className="w-4 h-4" />
           <span>Download Hasil CSV (.ZIP)</span>
         </button>
       </div>
 
-      <div className="border border-slate-800 rounded-2xl overflow-hidden">
+      <div className="border border-[#D8E2DE] rounded-2xl overflow-hidden bg-white">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-slate-800/60 border-b border-slate-800 text-slate-300 font-semibold">
+            <tr className="bg-[#EEF4F2] border-b border-[#D8E2DE] text-[#245D61] font-semibold">
               <th className="py-3 px-4">Parameter Pengukuran</th>
               <th className="py-3 px-4 text-right">Hasil Komputasi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60">
+          <tbody className="divide-y divide-[#E7EEEC]">
             {rows.map((row, index) => (
               <tr
                 key={index}
-                className={index % 2 === 0 ? 'bg-slate-900/30' : 'bg-slate-850/30 hover:bg-slate-800/40'}
+                className={index % 2 === 0 ? 'bg-white hover:bg-[#F3F8F7]' : 'bg-[#F8FAF9] hover:bg-[#ECF3F2]'}
               >
-                <td className="py-2.5 px-4 text-slate-300 font-medium">{row.label}</td>
-                <td className="py-2.5 px-4 text-right text-white font-mono font-semibold">{row.value}</td>
+                <td className="py-2.5 px-4 text-[#3B5658] font-medium">{row.label}</td>
+                <td className="py-2.5 px-4 text-right text-[#183537] font-mono font-semibold">{row.value}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <div className="p-4 rounded-2xl bg-slate-800/30 border border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+      <div className="p-4 rounded-2xl bg-[#F6F9F8] border border-[#DCE6E3] flex items-center justify-between text-xs text-[#4C6668]">
         <div className="flex items-center space-x-2">
-          <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
-          <span>Arsip ZIP berisi 4 berkas CSV: <code className="text-indigo-300">pitch.csv</code>, <code className="text-indigo-300">faces.csv</code>, <code className="text-indigo-300">mar.csv</code>, dan <code className="text-indigo-300">pitch_mar_sync.csv</code>.</span>
+          <FileSpreadsheet className="w-4 h-4 text-[#245D61] shrink-0" />
+          <span>
+            Arsip ZIP berisi 4 berkas CSV:{' '}
+            <code className="text-[#245D61] bg-[#245D61]/10 px-1.5 py-0.5 rounded font-mono">pitch.csv</code>,{' '}
+            <code className="text-[#245D61] bg-[#245D61]/10 px-1.5 py-0.5 rounded font-mono">faces.csv</code>,{' '}
+            <code className="text-[#245D61] bg-[#245D61]/10 px-1.5 py-0.5 rounded font-mono">mar.csv</code>, dan{' '}
+            <code className="text-[#245D61] bg-[#245D61]/10 px-1.5 py-0.5 rounded font-mono">pitch_mar_sync.csv</code>.
+          </span>
         </div>
       </div>
     </div>

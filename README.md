@@ -16,7 +16,7 @@ Platform analisis vokal multi-modal berbasis Deep Learning yang memadukan estima
 2. **Visual Stream (YOLOv8 Pose `lip-pose.pt`)**:
    - Normalisasi video ke 30 FPS konstan untuk sinkronisasi timestamp yang presisi.
    - Deteksi wajah terbesar penyanyi dengan interpolasi bounding box stabil.
-   - Deteksi 4 keypoint bibir: *sudut kiri*, *sudut kanan*, *dalam atas*, *dalam bawah*.
+   - Deteksi 4 keypoint bibir: *sudut kiri*, *sudut kanan*, *sudut atas*, *sudut bawah*.
    - Perhitungan rasio bukaan mulut tanpa satuan (*Mouth Aspect Ratio* — MAR):
      $$\text{MAR} = \frac{\|\text{dalam\_atas} - \text{dalam\_bawah}\|}{\|\text{sudut\_kiri} - \text{sudut\_kanan}\|}$$
 
@@ -82,3 +82,16 @@ Cukup klik ganda berkas `start.bat` di root project.
    npm run dev
    ```
    Buka browser di `http://localhost:5173`.
+
+---
+
+## ©️ Hak Cipta & Tim Pengembang
+
+**Copyright © 2026 Vocalign. All Rights Reserved.**
+
+Dikembangkan oleh:
+- **Titus Ericson Bianto**
+- **Bryan Valleryan Alvonso**
+- **Muhammad Daniel Azmi**
+- **Muhammad Nabil Firdiansyah**
+- **Muhandis Jundi**

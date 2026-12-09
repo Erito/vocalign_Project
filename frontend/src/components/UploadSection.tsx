@@ -94,16 +94,16 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
   const hz = getApproxHz(targetNote)
 
   return (
-    <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-xl shadow-black/40">
+    <div className="bg-white/95 border border-[#D8E2DE] rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-sm shadow-[#245D61]/5">
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Step 1: Upload Video */}
         <div>
-          <div className="flex items-center justify-between mb-3">
-            <label className="text-sm font-semibold text-slate-200 flex items-center space-x-2">
-              <span className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-xs flex items-center justify-center font-bold">1</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label className="text-sm font-semibold text-[#1A3537] flex items-center space-x-2">
+              <span className="w-5 h-5 rounded-full bg-[#245D61]/12 text-[#245D61] text-xs flex items-center justify-center font-bold">1</span>
               <span>Pilih atau Unggah Video Bernyanyi</span>
             </label>
-            <span className="text-xs text-slate-400">Format: .MOV, .MP4, .WEBM (5-10 detik direkomendasikan)</span>
+            <span className="text-xs text-[#546E70]">Format: .MOV, .MP4, .WEBM (5-10 detik direkomendasikan)</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -115,10 +115,10 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
               onClick={() => fileInputRef.current?.click()}
               className={`lg:col-span-8 border-2 border-dashed rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer transition relative overflow-hidden group ${
                 dragOver
-                  ? 'border-indigo-500 bg-indigo-500/10'
+                  ? 'border-[#245D61] bg-[#245D61]/8'
                   : selectedFile
-                  ? 'border-emerald-500/50 bg-emerald-500/5'
-                  : 'border-slate-700 hover:border-indigo-500/60 bg-slate-850/40 hover:bg-slate-800/40'
+                  ? 'border-emerald-500/60 bg-emerald-50/70'
+                  : 'border-[#C6D5D1] hover:border-[#245D61]/70 bg-[#F8FAF8] hover:bg-[#EEF4F3]/70'
               }`}
             >
               <input
@@ -132,25 +132,25 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
               <div className="flex flex-col items-center text-center space-y-3">
                 <div className={`p-4 rounded-2xl transition ${
                   selectedFile
-                    ? 'bg-emerald-500/20 text-emerald-400'
-                    : 'bg-indigo-500/10 text-indigo-400 group-hover:scale-110'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-[#245D61]/10 text-[#245D61] group-hover:scale-110'
                 }`}>
                   {selectedFile ? <Film className="w-8 h-8" /> : <Upload className="w-8 h-8" />}
                 </div>
 
                 {selectedFile ? (
                   <div>
-                    <p className="font-semibold text-sm text-emerald-300">{selectedFile.name}</p>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="font-semibold text-sm text-emerald-800">{selectedFile.name}</p>
+                    <p className="text-xs text-emerald-700/80 mt-1">
                       {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB · Klik untuk ganti file
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <p className="font-medium text-sm text-slate-200">
-                      Tarik & letakkan video di sini, atau <span className="text-indigo-400 underline font-semibold">klik untuk telusuri</span>
+                    <p className="font-medium text-sm text-[#1E3B3D]">
+                      Tarik &amp; letakkan video di sini, atau <span className="text-[#245D61] underline font-semibold">klik untuk telusuri</span>
                     </p>
-                    <p className="text-xs text-slate-500 mt-1">Dukungan video rekaman ponsel atau kamera</p>
+                    <p className="text-xs text-[#5A7375] mt-1">Dukungan video rekaman ponsel atau kamera</p>
                   </div>
                 )}
               </div>
@@ -163,29 +163,29 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
                   onClick={handleSelectSample}
                   className={`p-4 rounded-2xl border cursor-pointer transition flex items-start space-x-3 ${
                     useSample
-                      ? 'border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500/50'
-                      : 'border-slate-800 bg-slate-800/40 hover:border-slate-700 hover:bg-slate-800/80'
+                      ? 'border-[#245D61] bg-[#245D61]/8 ring-1 ring-[#245D61]/40'
+                      : 'border-[#DCE4E0] bg-[#F8FAF8] hover:border-[#B8CBC6] hover:bg-[#EFF5F4]'
                   }`}
                 >
-                  <div className="p-2 rounded-xl bg-violet-500/20 text-violet-300 mt-0.5">
+                  <div className="p-2 rounded-xl bg-[#245D61]/12 text-[#245D61] mt-0.5">
                     <Video className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-white">Sample Bawaan</span>
-                      {useSample && <Check className="w-3.5 h-3.5 text-indigo-400" />}
+                      <span className="text-xs font-semibold text-[#1A3537]">Sample Bawaan</span>
+                      {useSample && <Check className="w-3.5 h-3.5 text-[#245D61]" />}
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                    <p className="text-[11px] text-[#546E70] truncate mt-0.5">
                       {sampleVideoName || 'VIDEO-2026-11-12-12-33-23.mov'}
                     </p>
-                    <p className="text-[10px] text-indigo-400 font-medium mt-1">Uji cepat 1-klik</p>
+                    <p className="text-[10px] text-[#245D61] font-semibold mt-1">Uji cepat 1-klik</p>
                   </div>
                 </div>
               )}
 
               {/* Video Player Preview */}
               {videoPreviewUrl && (
-                <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video flex items-center justify-center">
+                <div className="relative rounded-2xl overflow-hidden border border-[#D4DFDC] bg-slate-900 aspect-video flex items-center justify-center shadow-xs">
                   <video
                     src={videoPreviewUrl}
                     controls
@@ -199,13 +199,13 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
 
         {/* Step 2: Target Note Selection */}
         <div>
-          <div className="flex items-center justify-between mb-3">
-            <label className="text-sm font-semibold text-slate-200 flex items-center space-x-2">
-              <span className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-xs flex items-center justify-center font-bold">2</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label className="text-sm font-semibold text-[#1A3537] flex items-center space-x-2">
+              <span className="w-5 h-5 rounded-full bg-[#245D61]/12 text-[#245D61] text-xs flex items-center justify-center font-bold">2</span>
               <span>Tentukan Nada Target (Beserta Oktaf)</span>
             </label>
             {hz && (
-              <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+              <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-[#245D61]/10 text-[#245D61] border border-[#245D61]/20">
                 Frekuensi Acuan: {hz} Hz
               </span>
             )}
@@ -221,14 +221,14 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
                     key={item.note}
                     type="button"
                     onClick={() => handleNoteSelect(item.note)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center space-x-1.5 ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center space-x-1.5 cursor-pointer ${
                       isSelected
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                        : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700/60'
+                        ? 'bg-[#245D61] text-white shadow-sm shadow-[#245D61]/25'
+                        : 'bg-[#F3F6F4] text-[#2B484A] hover:bg-[#E4ECEA] border border-[#D4DFDC]'
                     }`}
                   >
                     <span>{item.note}</span>
-                    <span className="text-[10px] opacity-70">({item.hz} Hz)</span>
+                    <span className="text-[10px] opacity-75">({item.hz} Hz)</span>
                   </button>
                 )
               })}
@@ -237,16 +237,16 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
             {/* Custom Input */}
             <div className="flex items-center space-x-3 pt-1">
               <div className="relative flex-1 sm:max-w-xs">
-                <Music className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Music className="w-4 h-4 text-[#5A7375] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={customNote}
                   onChange={handleCustomNoteChange}
                   placeholder="Ketik nada custom, misal: D#4, C4, A3"
-                  className="w-full pl-9 pr-3 py-2 bg-slate-800/90 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 uppercase font-mono"
+                  className="w-full pl-9 pr-3 py-2 bg-[#F9FBFA] border border-[#C9D7D3] rounded-xl text-sm text-[#1A3537] placeholder-[#829A9C] focus:outline-none focus:ring-2 focus:ring-[#245D61] uppercase font-mono"
                 />
               </div>
-              <p className="text-xs text-slate-400 hidden sm:block">
+              <p className="text-xs text-[#546E70] hidden sm:block">
                 Sistem otomatis toleran oktaf (misal pria menyanyi D#3 untuk target D#4).
               </p>
             </div>
@@ -258,15 +258,15 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
           <button
             type="submit"
             disabled={(!selectedFile && !useSample) || isAnalyzing}
-            className={`w-full py-4 rounded-2xl font-semibold text-sm transition shadow-lg flex items-center justify-center space-x-2 ${
+            className={`w-full py-4 rounded-2xl font-semibold text-sm transition shadow-md flex items-center justify-center space-x-2 ${
               (!selectedFile && !useSample) || isAnalyzing
-                ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/40'
-                : 'bg-linear-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-indigo-600/25 cursor-pointer hover:scale-[1.005]'
+                ? 'bg-[#E5EBE8] text-[#879E9C] cursor-not-allowed border border-[#D4DFDC] shadow-none'
+                : 'bg-linear-to-r from-[#1F5356] via-[#2A6C70] to-[#245D61] hover:from-[#174144] hover:to-[#1F5356] text-white shadow-[#245D61]/25 cursor-pointer hover:scale-[1.005]'
             }`}
           >
             {isAnalyzing ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin text-indigo-300" />
+                <Loader2 className="w-5 h-5 animate-spin text-teal-100" />
                 <span>Menjalankan Pipeline Deep Learning...</span>
               </>
             ) : (
@@ -280,17 +280,17 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
 
           {/* Stepper Status When Analyzing */}
           {isAnalyzing && (
-            <div className="mt-4 p-4 rounded-2xl bg-indigo-950/40 border border-indigo-900/50 text-xs">
-              <div className="flex items-center space-x-2 text-indigo-300 font-semibold mb-2">
+            <div className="mt-4 p-4 rounded-2xl bg-[#EDF5F4] border border-[#C2DAD7] text-xs">
+              <div className="flex items-center space-x-2 text-[#245D61] font-semibold mb-2">
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Tahap Komputasi Sedang Berlangsung:</span>
               </div>
-              <p className="text-slate-300 font-medium pl-6">
+              <p className="text-[#274446] font-medium pl-6">
                 {ANALYSIS_STEPS[currentStepIndex]}
               </p>
-              <div className="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+              <div className="w-full bg-[#D1E2DF] h-1.5 rounded-full mt-3 overflow-hidden">
                 <div
-                  className="bg-linear-to-r from-indigo-500 to-pink-500 h-full transition-all duration-500 rounded-full"
+                  className="bg-linear-to-r from-[#245D61] to-[#4F9694] h-full transition-all duration-500 rounded-full"
                   style={{ width: `${((currentStepIndex + 1) / ANALYSIS_STEPS.length) * 100}%` }}
                 />
               </div>

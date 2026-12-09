@@ -90,23 +90,70 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F4F5EF] text-[#1A3537] flex flex-col relative overflow-x-clip">
+      {/* Dekorasi Latar Belakang Selaras Tema Presentasi PPT */}
+      <div className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">
+        <svg
+          className="absolute -top-12 -right-12 w-105 h-105 text-[#245D61] opacity-[0.16]"
+          viewBox="0 0 400 400"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="pptWaveTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#245D61" />
+              <stop offset="60%" stopColor="#5D9293" />
+              <stop offset="100%" stopColor="#A6C1BF" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 270 -20 C 175 35, 165 145, 240 165 C 315 185, 360 80, 415 125 C 455 158, 415 260, 345 275 C 295 285, 325 355, 395 360"
+            stroke="url(#pptWaveTop)"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        <svg
+          className="absolute -bottom-16 -left-16 w-96 h-96 text-[#245D61] opacity-[0.10]"
+          viewBox="0 0 400 400"
+          fill="none"
+        >
+          <path
+            d="M 20 390 C 60 270, 140 250, 180 315 C 220 380, 290 365, 340 270"
+            stroke="#5D9293"
+            strokeWidth="18"
+            strokeLinecap="round"
+          />
+          {Array.from({ length: 7 }).map((_, row) =>
+            Array.from({ length: 7 - row }).map((__, col) => (
+              <circle
+                key={`${row}-${col}`}
+                cx={24 + col * 18}
+                cy={380 - row * 18}
+                r={2.5}
+                fill="#245D61"
+              />
+            ))
+          )}
+        </svg>
+      </div>
+
       <Header backendConnected={backendConnected} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span>AI Vocal Training & Landmark Alignment</span>
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#245D61]/10 border border-[#245D61]/20 text-[#245D61] text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-[#245D61]" />
+            <span>AI Vocal Training &amp; Landmark Alignment</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-            Sinkronisasi Pitch Vokal &{' '}
-            <span className="bg-linear-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#183537]">
+            Sinkronisasi Pitch Vokal &amp;{' '}
+            <span className="bg-linear-to-r from-[#245D61] via-[#357A7E] to-[#569896] bg-clip-text text-transparent">
               Artikulasi Bibir
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#526B6D] max-w-2xl mx-auto">
             Uji akurasi vokal rekaman video Anda menggunakan Deep Convolutional CREPE untuk estimasi nada dan YOLOv8 Pose untuk tracking 4 titik bukaan mulut (MAR).
           </p>
         </div>
@@ -121,11 +168,11 @@ export function App() {
 
         {/* Error Notification */}
         {error && (
-          <div className="p-4 rounded-2xl bg-red-950/50 border border-red-800/80 text-red-200 text-sm flex items-start space-x-3 shadow-lg">
-            <AlertCircle className="w-5 h-5 text-red-400 mt-0.5 shrink-0" />
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm flex items-start space-x-3 shadow-sm">
+            <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 shrink-0" />
             <div className="flex-1">
-              <h4 className="font-semibold text-white">Analisis Belum Berhasil</h4>
-              <p className="text-xs text-red-300 mt-0.5">{error}</p>
+              <h4 className="font-semibold text-red-950">Analisis Belum Berhasil</h4>
+              <p className="text-xs text-red-700 mt-0.5">{error}</p>
             </div>
           </div>
         )}
@@ -133,14 +180,14 @@ export function App() {
         {/* Results Section */}
         {analysisResult && (
           <div ref={resultsRef} className="space-y-8 pt-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center justify-between border-b border-[#D8E2DE] pb-4">
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-lg font-bold text-white">Hasil Analisis Model Deep Learning</h3>
+                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                <h3 className="text-lg font-bold text-[#1A3537]">Hasil Analisis Model Deep Learning</h3>
               </div>
               <button
                 onClick={handleReset}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#EAF2F1] text-[#245D61] hover:text-[#173F42] text-xs font-semibold flex items-center space-x-1.5 transition border border-[#CBDAD6] shadow-xs cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Uji Video Lain</span>
@@ -172,15 +219,26 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} Vocalign Project. Deep Learning Multi-Modal Audio & Visual Analysis.</p>
-          <div className="flex items-center space-x-4 text-slate-400 font-mono text-[11px]">
-            <span>FastAPI Backend</span>
-            <span>•</span>
-            <span>React 19 + Tailwind v4</span>
-            <span>•</span>
-            <span>PyTorch & CREPE</span>
+      <footer className="relative z-10 border-t border-[#DCE4E0] bg-[#ECEEE6]/85 backdrop-blur-sm py-8 text-xs text-[#546E70]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="font-semibold text-[#1E3B3D]">
+              © {new Date().getFullYear()} Vocalign Project. All Rights Reserved.
+            </p>
+            <div className="flex items-center space-x-3 text-[#355557] font-mono text-[11px]">
+              <span>FastAPI Backend</span>
+              <span>•</span>
+              <span>React 19 + Tailwind v4</span>
+              <span>•</span>
+              <span>PyTorch &amp; CREPE</span>
+            </div>
+          </div>
+
+          <div className="border-t border-[#D6DFDB] pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#526B6D]">
+            <span className="font-semibold text-[#245D61]">Hak Cipta &amp; Tim Pengembang:</span>
+            <p className="text-center sm:text-right leading-relaxed text-[#2F484A] font-medium">
+              Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi
+            </p>
           </div>
         </div>
       </footer>
