@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Upload, Film, PlayCircle, Loader2, Music, Check, ArrowRight, Video } from 'lucide-react'
 import { COMMON_VOCAL_NOTES, getApproxHz } from '../utils/music'
+import { apiUrl } from '../utils/api'
 
 interface UploadSectionProps {
   onAnalyze: (file: File | null, targetNote: string, useSample: boolean) => Promise<void>
@@ -71,7 +72,7 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
     setSelectedFile(null)
     setUseSample(true)
     if (videoPreviewUrl) URL.revokeObjectURL(videoPreviewUrl)
-    setVideoPreviewUrl('/api/sample-video')
+    setVideoPreviewUrl(apiUrl('/api/sample-video'))
   }
 
   const handleNoteSelect = (note: string) => {

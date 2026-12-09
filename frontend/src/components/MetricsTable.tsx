@@ -1,5 +1,6 @@
 import React from 'react'
 import type { SummaryMetrics } from '../types'
+import { apiUrl } from '../utils/api'
 import { Download, Table, FileSpreadsheet } from 'lucide-react'
 
 interface MetricsTableProps {
@@ -27,7 +28,7 @@ export const MetricsTable: React.FC<MetricsTableProps> = ({ summary, downloadId 
   ]
 
   const handleDownload = () => {
-    window.location.href = `/api/download/${downloadId}`
+    window.location.href = apiUrl(`/api/download/${downloadId}`)
   }
 
   return (

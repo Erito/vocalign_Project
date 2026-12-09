@@ -6,6 +6,7 @@ import { InteractiveCharts } from './components/InteractiveCharts'
 import { KeypointGallery } from './components/KeypointGallery'
 import { MetricsTable } from './components/MetricsTable'
 import type { AnalysisResponse } from './types'
+import { apiFetch } from './utils/api'
 import { AlertCircle, RotateCcw, Sparkles, CheckCircle2 } from 'lucide-react'
 
 export function App() {
@@ -21,7 +22,7 @@ export function App() {
   // Cek status kesehatan backend API
   const checkHealth = async () => {
     try {
-      const res = await fetch('/api/health')
+      const res = await apiFetch('/api/health')
       if (res.ok) {
         const data = await res.json()
         setBackendConnected(true)
@@ -53,7 +54,7 @@ export function App() {
         formData.append('video', file)
       }
 
-      const res = await fetch('/api/analyze', {
+      const res = await apiFetch('/api/analyze', {
         method: 'POST',
         body: formData,
       })
