@@ -1,6 +1,7 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import type { ChartDataPoint } from '../types'
+import { useLanguage } from '../utils/i18n'
 import {
   Activity,
   ZoomIn,
@@ -20,6 +21,9 @@ interface InteractiveChartsProps {
 type ScaleMode = 'detail50' | 'wide250' | 'auto' | 'custom'
 
 export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targetNote = 'D#4' }) => {
+  const { lang } = useLanguage()
+  const isEn = lang === 'en'
+
   const [activeTab, setActiveTab] = useState<'both' | 'pitch' | 'mar'>('both')
   const [scaleMode, setScaleMode] = useState<ScaleMode>('wide250')
   const [customCentLimit, setCustomCentLimit] = useState<number>(250)
@@ -95,7 +99,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
   const width = baseWidth * zoomX
   const heightPitch = isExpandedHeight ? 380 : 250
   const heightMar = isExpandedHeight ? 200 : 160
-  const padL = 65
+  const padL = 72
   const padR = 25
   const padT = 20
   const padB = 32
@@ -235,15 +239,15 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
   if (!points || points.length === 0) {
     return (
       <div className="bg-white/95 border border-[#D8E2DE] rounded-3xl p-8 text-center text-[#546E70] shadow-sm">
-        Belum ada data visualisasi timeline.
+        {isEn ? 'No timeline visualization data available.' : 'Belum ada data visualisasi timeline.'}
       </div>
     )
   }
 
-  // Handler interaksi mouse hover
-  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const mouseX = e.clientX - rect.left
+  // Helper untuk hover mouse desktop & tap sentuh di HP
+  const updateHoverFromPointer = (svgEl: SVGSVGElement, clientX: number, clientY: number) => {
+    const rect = svgEl.getBoundingClientRect()
+    const mouseX = clientX - rect.left
     const svgX = (mouseX / rect.width) * width
     if (svgX < padL || svgX > padL + plotW) {
       setHoverIndex(null)
@@ -263,7 +267,15 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
       }
     })
     setHoverIndex(bestIdx)
-    setMousePos({ x: e.clientX, y: e.clientY })
+    setMousePos({ x: clientX, y: clientY })
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    updateHoverFromPointer(e.currentTarget, e.clientX, e.clientY)
+  }
+
+  const handleSvgClick = (e: React.MouseEvent<SVGSVGElement>) => {
+    updateHoverFromPointer(e.currentTarget, e.clientX, e.clientY)
   }
 
   const handleMouseLeave = () => {
@@ -299,62 +311,68 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
   const yInTuneBottom = getYCent(-25)
 
   return (
-    <div className="bg-white/95 border border-[#D8E2DE] rounded-3xl p-6 sm:p-8 shadow-sm shadow-[#245D61]/5 space-y-6">
+    <div className="bg-white/95 border border-[#D8E2DE] rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm shadow-[#245D61]/5 space-y-5 sm:space-y-6">
       {/* Header Utama Grafik & Filter Tab */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div>
-          <h3 className="text-xl font-bold text-[#1A3537] flex items-center space-x-2">
-            <Activity className="w-5 h-5 text-[#245D61]" />
-            <span>Grafik Sinkronisasi Audio &amp; Visual</span>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1A3537] flex items-center space-x-2">
+            <Activity className="w-5 h-5 text-[#245D61] shrink-0" />
+            <span>
+              {isEn
+                ? 'Audio & Visual Synchronization Charts'
+                : 'Grafik Sinkronisasi Audio & Visual'}
+            </span>
           </h3>
-          <p className="text-xs text-[#526B6D] mt-0.5">
-            Garis hijau di dalam zona hijau berarti nadamu pas · Grafik bawah menunjukkan lebar bukaan mulut saat bernyanyi
+          <p className="text-sm text-[#526B6D] mt-0.5">
+            {isEn
+              ? 'Green line inside the green band means your pitch is on target · Bottom chart shows mouth opening while singing'
+              : 'Garis hijau di dalam zona hijau berarti nadamu pas · Grafik bawah menunjukkan lebar bukaan mulut saat bernyanyi'}
           </p>
         </div>
 
         {/* Tab Pilih Stream Data */}
-        <div className="flex items-center space-x-1.5 bg-[#EFF4F2] p-1 rounded-xl border border-[#D4DFDC] self-stretch sm:self-auto justify-center">
+        <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 bg-[#EFF4F2] p-1 rounded-xl border border-[#D4DFDC] w-full lg:w-auto">
           <button
             onClick={() => setActiveTab('both')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-center ${
               activeTab === 'both' ? 'bg-[#245D61] text-white shadow-xs' : 'text-[#4F6A6C] hover:text-[#1A3537]'
             }`}
           >
-            Semua (Sinkron)
+            {isEn ? 'All' : 'Semua'}
           </button>
           <button
             onClick={() => setActiveTab('pitch')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-center ${
               activeTab === 'pitch' ? 'bg-[#245D61] text-white shadow-xs' : 'text-[#4F6A6C] hover:text-[#1A3537]'
             }`}
           >
-            Deviasi Pitch
+            {isEn ? 'Pitch Offset' : 'Deviasi Pitch'}
           </button>
           <button
             onClick={() => setActiveTab('mar')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-center ${
               activeTab === 'mar' ? 'bg-[#245D61] text-white shadow-xs' : 'text-[#4F6A6C] hover:text-[#1A3537]'
             }`}
           >
-            Bukaan Mulut (MAR)
+            {isEn ? 'Mouth Opening' : 'Bukaan Mulut'}
           </button>
         </div>
       </div>
 
       {/* Control Bar: Zoom Vertikal (Y-Cent) & Opsi Tampilan */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-[#F6F9F8] border border-[#DCE6E3] text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#F6F9F8] border border-[#DCE6E3] text-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[#456062] font-semibold flex items-center space-x-1 text-[11px] uppercase tracking-wider">
+          <span className="text-[#456062] font-semibold flex items-center space-x-1 text-xs uppercase tracking-wider">
             <Sliders className="w-3.5 h-3.5 text-[#245D61]" />
-            <span>Skala Vertikal (Pitch):</span>
+            <span>{isEn ? 'Vertical Scale (Pitch):' : 'Skala Vertikal (Pitch):'}</span>
           </span>
 
           {/* Preset Buttons */}
-          <div className="inline-flex rounded-lg bg-white border border-[#D4DFDC] p-0.5">
+          <div className="flex flex-wrap rounded-lg bg-white border border-[#D4DFDC] p-0.5 gap-0.5">
             <button
               onClick={() => setScaleMode('detail50')}
-              title="Detail intonasi presisi ±50 cent"
-              className={`px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${
+              title={isEn ? 'Fine intonation detail ±50 cents' : 'Detail intonasi presisi ±50 cent'}
+              className={`px-2.5 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer ${
                 scaleMode === 'detail50'
                   ? 'bg-[#245D61] text-white shadow-xs'
                   : 'text-[#526B6D] hover:text-[#1A3537]'
@@ -364,25 +382,25 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
             </button>
             <button
               onClick={() => setScaleMode('wide250')}
-              title="Rentang luas ±250 cent"
-              className={`px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${
+              title={isEn ? 'Wide range ±250 cents' : 'Rentang luas ±250 cent'}
+              className={`px-2.5 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer ${
                 scaleMode === 'wide250'
                   ? 'bg-[#245D61] text-white shadow-xs'
                   : 'text-[#526B6D] hover:text-[#1A3537]'
               }`}
             >
-              Luas (±250)
+              {isEn ? 'Wide (±250)' : 'Luas (±250)'}
             </button>
             <button
               onClick={() => setScaleMode('auto')}
-              title="Tampilkan seluruh data termasuk oktaf jauh"
-              className={`px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${
+              title={isEn ? 'Show all data including far octaves' : 'Tampilkan seluruh data termasuk oktaf jauh'}
+              className={`px-2.5 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer ${
                 scaleMode === 'auto'
                   ? 'bg-[#245D61] text-white shadow-xs'
                   : 'text-[#526B6D] hover:text-[#1A3537]'
               }`}
             >
-              Semua Data (Auto)
+              {isEn ? 'All (Auto)' : 'Semua (Auto)'}
             </button>
           </div>
 
@@ -390,42 +408,43 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
           <div className="inline-flex items-center space-x-1 bg-white border border-[#D4DFDC] p-0.5 rounded-lg">
             <button
               onClick={handleZoomIn}
-              title="Perbesar Skala Pitch (Zoom In Vertikal)"
-              className="p-1 rounded hover:bg-[#EDF3F2] text-[#355254] hover:text-[#1A3537] transition cursor-pointer"
+              title={isEn ? 'Zoom In Vertical Pitch Scale' : 'Perbesar Skala Pitch (Zoom In Vertikal)'}
+              className="p-1.5 rounded hover:bg-[#EDF3F2] text-[#355254] hover:text-[#1A3537] transition cursor-pointer"
             >
-              <ZoomIn className="w-3.5 h-3.5" />
+              <ZoomIn className="w-4 h-4" />
             </button>
             <button
               onClick={handleZoomOut}
-              title="Perkecil Skala Pitch (Zoom Out Vertikal)"
-              className="p-1 rounded hover:bg-[#EDF3F2] text-[#355254] hover:text-[#1A3537] transition cursor-pointer"
+              title={isEn ? 'Zoom Out Vertical Pitch Scale' : 'Perkecil Skala Pitch (Zoom Out Vertikal)'}
+              className="p-1.5 rounded hover:bg-[#EDF3F2] text-[#355254] hover:text-[#1A3537] transition cursor-pointer"
             >
-              <ZoomOut className="w-3.5 h-3.5" />
+              <ZoomOut className="w-4 h-4" />
             </button>
             <button
               onClick={handleResetZoom}
-              title="Reset Zoom ke Default"
-              className="p-1 rounded hover:bg-[#EDF3F2] text-[#546E70] hover:text-[#1A3537] transition cursor-pointer"
+              title={isEn ? 'Reset Zoom' : 'Reset Zoom ke Default'}
+              className="p-1.5 rounded hover:bg-[#EDF3F2] text-[#546E70] hover:text-[#1A3537] transition cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-4 h-4" />
             </button>
           </div>
 
-          <span className="text-[11px] font-mono text-[#245D61] bg-[#E6F0EF] border border-[#C0D8D6] px-2 py-0.5 rounded-md font-semibold">
-            Rentang: {minCent > 0 ? `+${minCent}` : minCent} s/d +{maxCent} cent
+          <span className="text-xs font-mono text-[#245D61] bg-[#E6F0EF] border border-[#C0D8D6] px-2.5 py-1 rounded-md font-semibold">
+            {isEn ? 'Range:' : 'Rentang:'} {minCent > 0 ? `+${minCent}` : minCent}{' '}
+            {isEn ? 'to' : 's/d'} +{maxCent} {isEn ? 'cents' : 'cent'}
           </span>
         </div>
 
         {/* Timeline Zoom & Height Expander */}
         <div className="flex items-center space-x-2">
           {/* Zoom Horizontal Timeline */}
-          <div className="inline-flex items-center space-x-1 bg-white border border-[#D4DFDC] p-0.5 rounded-lg text-[11px]">
-            <span className="px-1 text-[#546E70] font-mono">X:</span>
+          <div className="inline-flex items-center space-x-1 bg-white border border-[#D4DFDC] p-0.5 rounded-lg text-xs">
+            <span className="px-1.5 text-[#546E70] font-mono">X:</span>
             {[1, 1.5, 2].map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setZoomX(lvl)}
-                className={`px-1.5 py-0.5 rounded font-mono transition cursor-pointer ${
+                className={`px-2 py-0.5 rounded font-mono transition cursor-pointer ${
                   zoomX === lvl
                     ? 'bg-[#245D61] text-white font-bold'
                     : 'text-[#526B6D] hover:text-[#1A3537]'
@@ -439,22 +458,22 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
           {/* Toggle Tinggi Kanvas */}
           <button
             onClick={() => setIsExpandedHeight(!isExpandedHeight)}
-            className={`px-2.5 py-1 rounded-lg border font-medium flex items-center space-x-1.5 transition cursor-pointer text-xs ${
+            className={`px-3 py-1.5 rounded-lg border font-medium flex items-center space-x-1.5 transition cursor-pointer text-sm ${
               isExpandedHeight
                 ? 'bg-[#245D61]/12 border-[#245D61]/40 text-[#245D61]'
                 : 'bg-white border-[#D4DFDC] text-[#355254] hover:text-[#1A3537]'
             }`}
-            title="Perbesar tinggi vertikal grafik agar lebih lega"
+            title={isEn ? 'Increase chart vertical height' : 'Perbesar tinggi vertikal grafik agar lebih lega'}
           >
             {isExpandedHeight ? (
               <>
-                <Minimize2 className="w-3.5 h-3.5" />
-                <span>Kecilkan Tinggi</span>
+                <Minimize2 className="w-4 h-4" />
+                <span>{isEn ? 'Collapse Height' : 'Kecilkan Tinggi'}</span>
               </>
             ) : (
               <>
-                <Maximize2 className="w-3.5 h-3.5" />
-                <span>Perluas Tinggi</span>
+                <Maximize2 className="w-4 h-4" />
+                <span>{isEn ? 'Expand Height' : 'Perluas Tinggi'}</span>
               </>
             )}
           </button>
@@ -463,18 +482,20 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
 
       {/* Outlier Warning Pill */}
       {(hasOutliersBelow || hasOutliersAbove) && scaleMode !== 'auto' && (
-        <div className="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
           <div className="flex items-center space-x-2">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
             <span>
-              Ada nada di luar tampilan skala ({Math.round(actualMinCent)} cent). Skala saat ini difokuskan ke zona bernyanyi agar tidak dempet.
+              {isEn
+                ? `Some notes are outside the current view (${Math.round(actualMinCent)} cents). Scale is focused on the singing range to avoid compression.`
+                : `Ada nada di luar tampilan skala (${Math.round(actualMinCent)} cent). Skala saat ini difokuskan ke zona bernyanyi agar tidak dempet.`}
             </span>
           </div>
           <button
             onClick={() => setScaleMode('auto')}
-            className="ml-3 px-2.5 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-semibold text-[11px] transition cursor-pointer"
+            className="ml-3 px-3 py-1 rounded-md bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-semibold text-xs transition cursor-pointer shrink-0"
           >
-            Lihat Rentang Lengkap
+            {isEn ? 'View Full Range' : 'Lihat Rentang Lengkap'}
           </button>
         </div>
       )}
@@ -484,15 +505,19 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
         createPortal(
           <div
             style={tooltipStyle}
-            className="z-60 bg-white/95 border border-[#C8D7D3] px-3.5 py-2.5 rounded-xl shadow-xl backdrop-blur-md pointer-events-none text-xs flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-1.5 w-max max-w-[calc(100vw-24px)]"
+            className="z-60 bg-white/95 border border-[#C8D7D3] px-4 py-3 rounded-xl shadow-xl backdrop-blur-md pointer-events-none text-sm flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-1.5 w-max max-w-[calc(100vw-24px)]"
           >
             <div>
-              <span className="text-[#5A7375] block font-mono text-[10px]">Waktu:</span>
+              <span className="text-[#5A7375] block font-mono text-xs">
+                {isEn ? 'Time:' : 'Waktu:'}
+              </span>
               <span className="font-bold text-[#1A3537] font-mono">{hoverPoint.t.toFixed(2)}s</span>
             </div>
             {hoverPoint.cent !== null && (
               <div>
-                <span className="text-[#5A7375] block font-mono text-[10px]">Deviasi Pitch:</span>
+                <span className="text-[#5A7375] block font-mono text-xs">
+                  {isEn ? 'Pitch Offset:' : 'Deviasi Pitch:'}
+                </span>
                 <span
                   className={`font-bold font-mono ${
                     Math.abs(hoverPoint.cent) <= 25
@@ -502,35 +527,48 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                       : 'text-rose-700'
                   }`}
                 >
-                  {hoverPoint.cent > 0 ? `+${hoverPoint.cent}` : hoverPoint.cent} cent
+                  {hoverPoint.cent > 0 ? `+${hoverPoint.cent}` : hoverPoint.cent}{' '}
+                  {isEn ? 'cents' : 'cent'}
                 </span>
               </div>
             )}
             {hoverPoint.f0 && (
               <div>
-                <span className="text-[#5A7375] block font-mono text-[10px]">Pitch f₀:</span>
+                <span className="text-[#5A7375] block font-mono text-xs">Pitch f₀:</span>
                 <span className="font-bold text-[#245D61] font-mono">{hoverPoint.f0} Hz</span>
               </div>
             )}
             {hoverPoint.mar_smooth !== null && (
               <div>
-                <span className="text-[#5A7375] block font-mono text-[10px]">MAR Mulut:</span>
+                <span className="text-[#5A7375] block font-mono text-xs">
+                  {isEn ? 'Mouth MAR:' : 'MAR Mulut:'}
+                </span>
                 <span className="font-bold text-teal-700 font-mono">
                   {hoverPoint.mar_smooth.toFixed(3)}
                 </span>
               </div>
             )}
             <div>
-              <span className="text-[#5A7375] block font-mono text-[10px]">Status:</span>
-              <span className="font-semibold uppercase tracking-wider text-[10px] text-[#1A3537]">
+              <span className="text-[#5A7375] block font-mono text-xs">Status:</span>
+              <span className="font-semibold uppercase tracking-wider text-xs text-[#1A3537]">
                 {hoverPoint.status === 'in-tune'
-                  ? 'Tepat (In-Tune)'
+                  ? isEn
+                    ? 'On Pitch (In-Tune)'
+                    : 'Tepat (In-Tune)'
                   : hoverPoint.status === 'flat'
-                  ? 'Rendah (Flat)'
+                  ? isEn
+                    ? 'Low (Flat)'
+                    : 'Rendah (Flat)'
                   : hoverPoint.status === 'sharp'
-                  ? 'Tinggi (Sharp)'
+                  ? isEn
+                    ? 'High (Sharp)'
+                    : 'Tinggi (Sharp)'
                   : hoverPoint.status === 'nada-salah'
-                  ? 'Meleset'
+                  ? isEn
+                    ? 'Off-Pitch'
+                    : 'Meleset'
+                  : isEn
+                  ? 'Pause / Unvoiced'
                   : 'Jeda / Diam'}
               </span>
             </div>
@@ -539,24 +577,39 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
         )}
 
       {/* SVG Canvas Area */}
+      <p className="text-xs text-[#546E70] sm:hidden flex items-center justify-end font-medium">
+        {isEn
+          ? 'Swipe chart sideways to inspect timeline →'
+          : 'Geser grafik ke samping untuk melihat detail waktu →'}
+      </p>
       <div ref={containerRef} className="relative select-none overflow-x-auto pb-2">
-        <div className="space-y-4" style={{ minWidth: zoomX > 1 ? `${width}px` : '100%' }}>
+        <div
+          className="space-y-4"
+          style={{ minWidth: zoomX > 1 ? `${width}px` : undefined }}
+        >
+          <div className="min-w-145 sm:min-w-full space-y-4">
           {/* Chart 1: Pitch Deviation */}
           {(activeTab === 'both' || activeTab === 'pitch') && (
             <div className="bg-[#FCFDFB] rounded-2xl border border-[#DCE5E1] p-4 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
-                <span className="text-xs font-semibold text-[#1A3537] flex items-center space-x-2">
+                <span className="text-sm font-semibold text-[#1A3537] flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
-                  <span>Deviasi Nada Terhadap Target ({targetNote})</span>
+                  <span>
+                    {isEn
+                      ? `Pitch Deviation vs Target (${targetNote})`
+                      : `Deviasi Nada Terhadap Target (${targetNote})`}
+                  </span>
                 </span>
-                <div className="flex items-center space-x-3 text-[11px] text-[#526B6D]">
+                <div className="flex items-center space-x-3 text-xs text-[#526B6D]">
                   <span className="flex items-center space-x-1">
                     <span className="w-2.5 h-2.5 rounded bg-emerald-500/20 border border-emerald-600/60" />
-                    <span>Zona In-Tune (±25 cent)</span>
+                    <span>
+                      {isEn ? 'In-Tune Zone (±25 cents)' : 'Zona In-Tune (±25 cent)'}
+                    </span>
                   </span>
                   <span className="flex items-center space-x-1">
                     <span className="w-3 h-0.5 bg-[#355254]" />
-                    <span>Acuan (0 cent)</span>
+                    <span>{isEn ? 'Reference (0 cents)' : 'Acuan (0 cent)'}</span>
                   </span>
                 </div>
               </div>
@@ -566,6 +619,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                 className="w-full h-auto cursor-crosshair overflow-hidden"
                 style={{ maxHeight: isExpandedHeight ? '450px' : '300px' }}
                 onMouseMove={handleMouseMove}
+                onClick={handleSvgClick}
                 onMouseLeave={handleMouseLeave}
               >
                 <defs>
@@ -622,7 +676,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                             ? '#059669'
                             : '#5D7678'
                         }
-                        fontSize="10"
+                        fontSize="12"
                         fontWeight={isZero || isInTuneBoundary ? 'bold' : 'normal'}
                         fontFamily="monospace"
                         textAnchor="end"
@@ -648,9 +702,9 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                       />
                       <text
                         x={x}
-                        y={padT + plotHPitch + 18}
+                        y={padT + plotHPitch + 19}
                         fill="#5D7678"
-                        fontSize="10"
+                        fontSize="12"
                         fontFamily="monospace"
                         textAnchor="middle"
                       >
@@ -713,12 +767,18 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
           {(activeTab === 'both' || activeTab === 'mar') && (
             <div className="bg-[#FCFDFB] rounded-2xl border border-[#DCE5E1] p-4 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
-                <span className="text-xs font-semibold text-[#1A3537] flex items-center space-x-2">
+                <span className="text-sm font-semibold text-[#1A3537] flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#245D61] inline-block animate-pulse" />
-                  <span>Dinamika Bukaan Mulut (Mouth Aspect Ratio — MAR)</span>
+                  <span>
+                    {isEn
+                      ? 'Mouth Opening Dynamics (Mouth Aspect Ratio — MAR)'
+                      : 'Dinamika Bukaan Mulut (Mouth Aspect Ratio — MAR)'}
+                  </span>
                 </span>
-                <span className="text-[11px] text-[#526B6D] font-mono">
-                  MAR = Vertikal Bibir Dalam / Horizontal Sudut Bibir
+                <span className="text-xs text-[#526B6D] font-mono">
+                  {isEn
+                    ? 'MAR = Inner Lip Vertical / Mouth Corner Horizontal'
+                    : 'MAR = Vertikal Bibir Dalam / Horizontal Sudut Bibir'}
                 </span>
               </div>
 
@@ -727,6 +787,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                 className="w-full h-auto cursor-crosshair overflow-hidden"
                 style={{ maxHeight: isExpandedHeight ? '280px' : '200px' }}
                 onMouseMove={handleMouseMove}
+                onClick={handleSvgClick}
                 onMouseLeave={handleMouseLeave}
               >
                 {/* Horizontal Grid lines MAR */}
@@ -745,9 +806,9 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                       />
                       <text
                         x={padL - 8}
-                        y={y + 3}
+                        y={y + 4}
                         fill="#5D7678"
-                        fontSize="10"
+                        fontSize="12"
                         fontFamily="monospace"
                         textAnchor="end"
                       >
@@ -772,9 +833,9 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                       />
                       <text
                         x={x}
-                        y={padT + plotHMar + 16}
+                        y={padT + plotHMar + 18}
                         fill="#5D7678"
-                        fontSize="10"
+                        fontSize="12"
                         fontFamily="monospace"
                         textAnchor="middle"
                       >
@@ -826,6 +887,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
               </svg>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>

@@ -7,9 +7,13 @@ import { KeypointGallery } from './components/KeypointGallery'
 import { MetricsTable } from './components/MetricsTable'
 import type { AnalysisResponse } from './types'
 import { apiFetch } from './utils/api'
+import { useLanguage } from './utils/i18n'
 import { AlertCircle, RotateCcw, Sparkles, CheckCircle2 } from 'lucide-react'
 
 export function App() {
+  const { lang } = useLanguage()
+  const isEn = lang === 'en'
+
   const [backendConnected, setBackendConnected] = useState<boolean>(false)
   const [hasSampleVideo, setHasSampleVideo] = useState<boolean>(false)
   const [sampleVideoName, setSampleVideoName] = useState<string | null>(null)
@@ -18,6 +22,12 @@ export function App() {
   const [error, setError] = useState<string | null>(null)
 
   const resultsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    document.title = isEn
+      ? 'Vocalign AI — Vocal Pitch & Lip Articulation Analysis (Deep Learning)'
+      : 'Vocalign AI — Analisis Sinkronisasi Pitch & Titik Bibir (Deep Learning)'
+  }, [isEn])
 
   // Cek status kesehatan backend API
   const checkHealth = async () => {
@@ -60,7 +70,9 @@ export function App() {
       })
 
       if (!res.ok) {
-        let errMessage = 'Gagal memproses analisis vokal.'
+        let errMessage = isEn
+          ? 'Failed to process vocal analysis.'
+          : 'Gagal memproses analisis vokal.'
         try {
           const errData = await res.json()
           errMessage = errData.detail || errMessage
@@ -77,8 +89,14 @@ export function App() {
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth' })
       }, 200)
-    } catch (err: any) {
-      setError(err.message || 'Terjadi kesalahan sistem saat inferensi model.')
+    } catch (err: unknown) {
+      const e = err as { message?: string }
+      setError(
+        e?.message ||
+          (isEn
+            ? 'An error occurred while running the model.'
+            : 'Terjadi kesalahan sistem saat inferensi model.')
+      )
     } finally {
       setIsAnalyzing(false)
     }
@@ -141,21 +159,34 @@ export function App() {
 
       <Header backendConnected={backendConnected} />
 
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-8 sm:space-y-10">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#245D61]/10 border border-[#245D61]/20 text-[#245D61] text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-[#245D61]" />
+          <div className="inline-flex items-center space-x-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#245D61]/10 border border-[#245D61]/20 text-[#245D61] text-xs sm:text-sm font-semibold">
+            <Sparkles className="w-4 h-4 text-[#245D61] shrink-0" />
             <span>AI Vocal Training &amp; Landmark Alignment</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#183537]">
-            Sinkronisasi Pitch Vokal &amp;{' '}
-            <span className="bg-linear-to-r from-[#245D61] via-[#357A7E] to-[#569896] bg-clip-text text-transparent">
-              Artikulasi Bibir
-            </span>
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#183537] leading-tight">
+            {isEn ? (
+              <>
+                Vocal Pitch Synchronization &amp;{' '}
+                <span className="bg-linear-to-r from-[#245D61] via-[#357A7E] to-[#569896] bg-clip-text text-transparent">
+                  Lip Articulation
+                </span>
+              </>
+            ) : (
+              <>
+                Sinkronisasi Pitch Vokal &amp;{' '}
+                <span className="bg-linear-to-r from-[#245D61] via-[#357A7E] to-[#569896] bg-clip-text text-transparent">
+                  Artikulasi Bibir
+                </span>
+              </>
+            )}
           </h2>
-          <p className="text-sm sm:text-base text-[#526B6D] max-w-2xl mx-auto">
-            Rekam suaramu langsung di depan kamera atau unggah video bernyanyi untuk mendapatkan evaluasi intonasi nada dan bukaan mulut secara otomatis.
+          <p className="text-sm sm:text-lg text-[#526B6D] max-w-2xl mx-auto leading-relaxed">
+            {isEn
+              ? 'Record yourself live on camera or upload a singing video to get instant vocal pitch accuracy and mouth opening feedback.'
+              : 'Rekam suaramu langsung di depan kamera atau unggah video bernyanyi untuk mendapatkan evaluasi intonasi nada dan bukaan mulut secara otomatis.'}
           </p>
         </div>
 
@@ -169,29 +200,33 @@ export function App() {
 
         {/* Error Notification */}
         {error && (
-          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm flex items-start space-x-3 shadow-sm">
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-base flex items-start space-x-3 shadow-sm">
             <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 shrink-0" />
             <div className="flex-1">
-              <h4 className="font-semibold text-red-950">Analisis Belum Berhasil</h4>
-              <p className="text-xs text-red-700 mt-0.5">{error}</p>
+              <h4 className="font-semibold text-red-950">
+                {isEn ? 'Analysis Failed' : 'Analisis Belum Berhasil'}
+              </h4>
+              <p className="text-sm text-red-700 mt-0.5">{error}</p>
             </div>
           </div>
         )}
 
         {/* Results Section */}
         {analysisResult && (
-          <div ref={resultsRef} className="space-y-8 pt-4">
-            <div className="flex items-center justify-between border-b border-[#D8E2DE] pb-4">
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                <h3 className="text-lg font-bold text-[#1A3537]">Hasil Analisis Model Deep Learning</h3>
+          <div ref={resultsRef} className="space-y-6 sm:space-y-8 pt-2 sm:pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8E2DE] pb-4">
+              <div className="flex items-center space-x-2.5">
+                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600 shrink-0" />
+                <h3 className="text-lg sm:text-xl font-bold text-[#1A3537]">
+                  {isEn ? 'Deep Learning Analysis Results' : 'Hasil Analisis Model Deep Learning'}
+                </h3>
               </div>
               <button
                 onClick={handleReset}
-                className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#EAF2F1] text-[#245D61] hover:text-[#173F42] text-xs font-semibold flex items-center space-x-1.5 transition border border-[#CBDAD6] shadow-xs cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white hover:bg-[#EAF2F1] text-[#245D61] hover:text-[#173F42] text-sm font-semibold flex items-center space-x-1.5 transition border border-[#CBDAD6] shadow-xs cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Uji Video Lain</span>
+                <RotateCcw className="w-4 h-4" />
+                <span>{isEn ? 'Test Another Video' : 'Uji Video Lain'}</span>
               </button>
             </div>
 
@@ -223,24 +258,19 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-[#DCE4E0] bg-[#ECEEE6]/85 backdrop-blur-sm py-8 text-xs text-[#546E70]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <footer className="relative z-10 border-t border-[#DCE4E0] bg-[#ECEEE6]/85 backdrop-blur-sm py-8 text-sm text-[#546E70]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-3">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <p className="font-semibold text-[#1E3B3D]">
-              © {new Date().getFullYear()} Vocalign Project. All Rights Reserved.
+              © {new Date().getFullYear()} Vocalign Project. {isEn ? 'All Rights Reserved.' : 'Seluruh Hak Cipta Dilindungi.'}
             </p>
-            <div className="flex items-center space-x-3 text-[#355557] font-mono text-[11px]">
-              <span>FastAPI Backend</span>
-              <span>•</span>
-              <span>React 19 + Tailwind v4</span>
-              <span>•</span>
-              <span>PyTorch &amp; CREPE</span>
-            </div>
+            <span className="font-semibold text-[#245D61] text-xs sm:text-sm">
+              {isEn ? 'Copyright & Development Team' : 'Hak Cipta & Tim Pengembang'}
+            </span>
           </div>
 
-          <div className="border-t border-[#D6DFDB] pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#526B6D]">
-            <span className="font-semibold text-[#245D61]">Hak Cipta &amp; Tim Pengembang:</span>
-            <p className="text-center sm:text-right leading-relaxed text-[#2F484A] font-medium">
+          <div className="border-t border-[#D6DFDB] pt-3 text-center sm:text-left">
+            <p className="text-xs sm:text-sm leading-relaxed text-[#2F484A] font-medium">
               Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi Rabbani
             </p>
           </div>
