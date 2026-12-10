@@ -20,7 +20,7 @@ export function getApproxHz(note: string): number | null {
     const match = note.trim().match(/^([A-Ga-g])(#|b)?(-?\d+)$/)
     if (!match) return null
 
-    let step = match[1].toUpperCase()
+    const step = match[1].toUpperCase()
     const accidental = match[2] || ''
     const octave = parseInt(match[3], 10)
 
@@ -40,5 +40,67 @@ export function getApproxHz(note: string): number | null {
     return Math.round(hz * 100) / 100
   } catch {
     return null
+  }
+}
+
+/** Memutar nada acuan lembut via Web Audio API agar vokalis bisa mendengar pitch target sebelum merekam. */
+export function playReferenceTone(hz: number, durationSec = 1.6, onEnded?: () => void): () => void {
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+
+  if (!AudioCtx) {
+    onEnded?.()
+    return () => {}
+  }
+
+  const ctx = new AudioCtx()
+  const now = ctx.currentTime
+
+  const masterGain = ctx.createGain()
+  masterGain.gain.setValueAtTime(0.0001, now)
+  masterGain.gain.exponentialRampToValueAtTime(0.22, now + 0.06)
+  masterGain.gain.setValueAtTime(0.22, now + Math.max(0.1, durationSec - 0.3))
+  masterGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec)
+  masterGain.connect(ctx.destination)
+
+  // Nada dasar murni (sine) + sedikit harmonik kedua lembut (triangle) agar mudah didengar di speaker laptop
+  const oscMain = ctx.createOscillator()
+  oscMain.type = 'sine'
+  oscMain.frequency.setValueAtTime(hz, now)
+  oscMain.connect(masterGain)
+
+  const oscHarmonic = ctx.createOscillator()
+  const harmonicGain = ctx.createGain()
+  oscHarmonic.type = 'triangle'
+  oscHarmonic.frequency.setValueAtTime(hz * 2, now)
+  harmonicGain.gain.setValueAtTime(0.14, now)
+  oscHarmonic.connect(harmonicGain)
+  harmonicGain.connect(masterGain)
+
+  oscMain.start(now)
+  oscHarmonic.start(now)
+  oscMain.stop(now + durationSec + 0.05)
+  oscHarmonic.stop(now + durationSec + 0.05)
+
+  let stopped = false
+  const cleanup = () => {
+    if (stopped) return
+    stopped = true
+    try {
+      oscMain.stop()
+      oscHarmonic.stop()
+    } catch {
+      // already stopped
+    }
+    ctx.close().catch(() => {})
+    onEnded?.()
+  }
+
+  const timer = window.setTimeout(cleanup, (durationSec + 0.08) * 1000)
+
+  return () => {
+    window.clearTimeout(timer)
+    cleanup()
   }
 }

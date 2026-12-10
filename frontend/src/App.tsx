@@ -155,7 +155,7 @@ export function App() {
             </span>
           </h2>
           <p className="text-sm sm:text-base text-[#526B6D] max-w-2xl mx-auto">
-            Uji akurasi vokal rekaman video Anda menggunakan Deep Convolutional CREPE untuk estimasi nada dan YOLOv8 Pose untuk tracking 4 titik bukaan mulut (MAR).
+            Rekam suaramu langsung di depan kamera atau unggah video bernyanyi untuk mendapatkan evaluasi intonasi nada dan bukaan mulut secara otomatis.
           </p>
         </div>
 
@@ -195,8 +195,11 @@ export function App() {
               </button>
             </div>
 
-            {/* 1. Verdict Banner */}
-            <VerdictBanner verdict={analysisResult.verdict} />
+            {/* 1. Verdict Banner & Vocalist Feedback */}
+            <VerdictBanner
+              verdict={analysisResult.verdict}
+              summary={analysisResult.summary}
+            />
 
             {/* 2. Interactive Pitch & MAR Charts */}
             <InteractiveCharts

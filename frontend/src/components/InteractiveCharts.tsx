@@ -308,7 +308,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
             <span>Grafik Sinkronisasi Audio &amp; Visual</span>
           </h3>
           <p className="text-xs text-[#526B6D] mt-0.5">
-            Perbandingan timeline deviasi nada (cent) dengan dinamika bukaan mulut (MAR)
+            Garis hijau di dalam zona hijau berarti nadamu pas · Grafik bawah menunjukkan lebar bukaan mulut saat bernyanyi
           </p>
         </div>
 
@@ -523,7 +523,15 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
             <div>
               <span className="text-[#5A7375] block font-mono text-[10px]">Status:</span>
               <span className="font-semibold uppercase tracking-wider text-[10px] text-[#1A3537]">
-                {hoverPoint.status}
+                {hoverPoint.status === 'in-tune'
+                  ? 'Tepat (In-Tune)'
+                  : hoverPoint.status === 'flat'
+                  ? 'Rendah (Flat)'
+                  : hoverPoint.status === 'sharp'
+                  ? 'Tinggi (Sharp)'
+                  : hoverPoint.status === 'nada-salah'
+                  ? 'Meleset'
+                  : 'Jeda / Diam'}
               </span>
             </div>
           </div>,
