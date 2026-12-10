@@ -710,7 +710,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({ data, targ
                   <span>Dinamika Bukaan Mulut (Mouth Aspect Ratio — MAR)</span>
                 </span>
                 <span className="text-[11px] text-[#526B6D] font-mono">
-                  MAR = Vertikal (Sudut Atas-Bawah) / Horizontal (Sudut Kiri-Kanan)
+                  MAR = Vertikal Bibir Dalam / Horizontal Sudut Bibir
                 </span>
               </div>
 

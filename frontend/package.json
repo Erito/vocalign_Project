@@ -2,7 +2,7 @@
   "name": "frontend",
   "private": true,
   "version": "0.0.0",
-  "author": "Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi",
+  "author": "Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi Rabbani",
   "type": "module",
   "scripts": {
     "dev": "vite",

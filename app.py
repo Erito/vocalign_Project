@@ -250,5 +250,5 @@ if "video_result" in st.session_state:
 st.divider()
 st.caption(
     "© 2026 Vocalign. Hak Cipta: Titus Ericson Bianto - Bryan Valleryan Alvonso - "
-    "Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi."
+    "Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi Rabbani."
 )

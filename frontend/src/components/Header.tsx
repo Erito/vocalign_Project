@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({ backendConnected }) => {
                   <span>2. Visual Stream: YOLOv8 Face Detection &amp; Lip-Pose Tracking</span>
                 </h4>
                 <p className="text-xs text-[#4B6466] leading-relaxed">
-                  Video dinormalisasi ke 30 FPS konstan. Model YOLOv8 WIDER FACE mendeteksi wajah penyanyi terbesar dan menstabilkan pergerakan crop wajah melalui interpolasi rolling mean. Model pose kustom <strong>lip-pose.pt</strong> mendeteksi 4 titik bibir presisi: <em>sudut kiri</em>, <em>sudut kanan</em>, <em>sudut atas</em>, dan <em>sudut bawah</em>.
+                  Video dinormalisasi ke 30 FPS konstan. Model YOLOv8 WIDER FACE mendeteksi wajah penyanyi terbesar dan menstabilkan pergerakan crop wajah melalui interpolasi rolling mean. Model pose kustom <strong>lip-pose.pt</strong> mendeteksi 4 titik bibir presisi: <em>sudut kiri</em>, <em>sudut kanan</em>, <em>dalam atas</em>, dan <em>dalam bawah</em>.
                 </p>
               </div>
 
@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({ backendConnected }) => {
                   Hak Cipta &amp; Tim Pengembang
                 </h4>
                 <p className="text-xs font-medium text-[#1E3B3D] leading-relaxed">
-                  Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi
+                  Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi Rabbani
                 </p>
                 <p className="text-[11px] text-[#546E70] mt-1">
                   © {new Date().getFullYear()} Vocalign. Seluruh hak cipta dilindungi.

@@ -108,11 +108,11 @@ export const KeypointGallery: React.FC<KeypointGalleryProps> = ({ previews, marM
             </span>
             <span className="flex items-center space-x-1.5">
               <span className="w-3 h-3 rounded-full bg-emerald-500 border border-white ring-1 ring-black/15" />
-              <span className="text-[#274446] font-medium">Sudut Atas</span>
+              <span className="text-[#274446] font-medium">Dalam Atas</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <span className="w-3 h-3 rounded-full bg-yellow-400 border border-white ring-1 ring-black/15" />
-              <span className="text-[#274446] font-medium">Sudut Bawah</span>
+              <span className="text-[#274446] font-medium">Dalam Bawah</span>
             </span>
           </div>
 
@@ -302,11 +302,11 @@ export const KeypointGallery: React.FC<KeypointGalleryProps> = ({ previews, marM
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <span className="w-3 h-3 rounded-full bg-emerald-500 border border-white ring-1 ring-black/15" />
-                  <span className="text-[#1A3537] font-medium">Sudut Atas</span>
+                  <span className="text-[#1A3537] font-medium">Dalam Atas</span>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <span className="w-3 h-3 rounded-full bg-yellow-400 border border-white ring-1 ring-black/15" />
-                  <span className="text-[#1A3537] font-medium">Sudut Bawah</span>
+                  <span className="text-[#1A3537] font-medium">Dalam Bawah</span>
                 </span>
               </div>
 

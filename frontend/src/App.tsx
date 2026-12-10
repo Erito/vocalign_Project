@@ -238,7 +238,7 @@ export function App() {
           <div className="border-t border-[#D6DFDB] pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#526B6D]">
             <span className="font-semibold text-[#245D61]">Hak Cipta &amp; Tim Pengembang:</span>
             <p className="text-center sm:text-right leading-relaxed text-[#2F484A] font-medium">
-              Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi
+              Titus Ericson Bianto - Bryan Valleryan Alvonso - Muhammad Daniel Azmi - Muhammad Nabil Firdiansyah - Muhandis Jundi Rabbani
             </p>
           </div>
         </div>
